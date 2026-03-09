@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Destroy This Website</title>
+
+<style>
+
+body{
+margin:0;
+background:#111;
+color:white;
+font-family:sans-serif;
+text-align:center;
+overflow:hidden;
+cursor:none;
+}
+
+h1{
+margin-top:40px;
+}
+
+#hammer{
+position:absolute;
+font-size:80px;
+pointer-events:none;
+transform:rotate(20deg);
+transition:transform .05s;
+}
+
+.crack{
+position:absolute;
+font-size:90px;
+pointer-events:none;
+}
+
+.shake{
+animation:shake .25s;
+}
+
+@keyframes shake{
+0%{transform:translate(5px,3px)}
+25%{transform:translate(-5px,-3px)}
+50%{transform:translate(6px,-4px)}
+75%{transform:translate(-6px,4px)}
+100%{transform:translate(0,0)}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Destroy This Website 🔨</h1>
+<p>Click anywhere to smash.</p>
+
+<div id="hammer">🔨</div>
+
+<script>
+
+let hammer=document.getElementById("hammer")
+let damage=0
+
+// hammer follows mouse
+document.addEventListener("mousemove",e=>{
+hammer.style.left=(e.clientX-20)+"px"
+hammer.style.top=(e.clientY-20)+"px"
+})
+
+// smash
+document.addEventListener("click",e=>{
+
+// hammer slam animation
+hammer.style.transform="rotate(80deg)"
+setTimeout(()=>hammer.style.transform="rotate(20deg)",100)
+
+// screen shake
+document.body.classList.add("shake")
+setTimeout(()=>document.body.classList.remove("shake"),200)
+
+// crack
+let crack=document.createElement("div")
+crack.className="crack"
+crack.innerText="💥"
+
+crack.style.left=(e.clientX-40)+"px"
+crack.style.top=(e.clientY-40)+"px"
+
+document.body.appendChild(crack)
+
+damage++
+
+if(damage>30){
+document.body.innerHTML="<h1 style='margin-top:40vh'>This website could not be reached due to a faulty DNS server. Please try again later.</h1>"
+}
+
+})
+
+</script>
+
+</body>
+</html>
